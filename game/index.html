@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Court — 12 Nonsense Words, 1 Sentence of Evidence Each</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">§</div>
+      <div>
+        <h1>Context Court</h1>
+        <p>12 nonsense words &middot; 1 sentence of evidence each</p>
+      </div>
+    </div>
+    <div class="hud" id="hud" aria-label="Game status">
+      <div class="hud-item"><span>Case</span><strong id="hud-case">–/12</strong></div>
+      <div class="hud-item"><span>Score</span><strong id="hud-score">0</strong></div>
+      <div class="hud-item"><span>Streak</span><strong id="hud-streak">0</strong></div>
+      <div class="hud-item"><span>Lives</span><strong id="hud-lives" class="lives">♥♥♥</strong></div>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+
+  <!-- Start / how-to-play -->
+  <section id="screen-start" class="screen">
+    <div class="start-grid">
+      <div class="panel howto">
+        <p class="kicker">How to play</p>
+        <h2>The word is invented.<br>The evidence is real.</h2>
+        <ol class="rules">
+          <li>Read the sentence. One <mark class="nonsense">nonsense word</mark> is highlighted.</li>
+          <li>Pick its meaning from the four meaning cards — the sentence alone proves one of them.</li>
+          <li>On the reveal, the <mark class="evidence">evidence words</mark> light up and explain the verdict.</li>
+          <li>Correct: <strong>100 pts</strong> plus a streak bonus. Wrong: lose one of <strong>3 lives</strong>.</li>
+          <li>Stuck? A hint highlights one evidence clue for <strong>−15 pts</strong>.</li>
+        </ol>
+        <p class="twist"><strong>The twist:</strong> no dictionary can save you — every word was made up for this court. Only context can testify.</p>
+        <button id="btn-start" class="primary big">Open the first case →</button>
+        <p class="controls">Controls: click a card, or press <kbd>1</kbd>–<kbd>4</kbd> &middot; <kbd>H</kbd> hint &middot; <kbd>Enter</kbd> next case</p>
+      </div>
+      <div class="panel example" aria-label="Example case">
+        <p class="kicker">Example case</p>
+        <p class="sentence">When rain hammered the market, Tomas opened his <mark class="nonsense">kellip</mark> and <mark class="evidence">stayed dry</mark> beneath its wide canvas canopy.</p>
+        <div class="example-options">
+          <div class="example-option correct"><span class="key">1</span> an umbrella-like canopy held overhead</div>
+          <div class="example-option"><span class="key">2</span> a waterproof coat with a hood</div>
+          <div class="example-option"><span class="key">3</span> a stall that sells canvas</div>
+          <div class="example-option"><span class="key">4</span> a bucket for catching rain</div>
+        </div>
+        <p class="example-note">Verdict: he opened it and <em>stayed dry beneath</em> it — only the canopy fits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playing -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="panel case-panel">
+      <div class="case-head">
+        <p class="kicker" id="case-label">Case 1 of 12</p>
+        <p class="pos" id="case-pos">noun</p>
+      </div>
+      <p class="question">What does <strong id="case-word">word</strong> mean here?</p>
+      <p class="sentence" id="case-sentence"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <p class="feedback-title" id="feedback-title">Choose the meaning the evidence proves.</p>
+        <p class="feedback-text" id="feedback-text">Click a card or press 1–4. A hint costs 15 points.</p>
+      </div>
+      <div class="actions">
+        <button id="btn-hint" class="secondary">Highlight a clue (−15)</button>
+        <button id="btn-next" class="primary" hidden>Next case →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final verdict -->
+  <section id="screen-verdict" class="screen" hidden>
+    <div class="verdict-grid">
+      <div class="panel verdict-main">
+        <p class="kicker">Final verdict</p>
+        <div class="grade" id="verdict-grade">A</div>
+        <h2 id="verdict-title">Chief Justice of Context</h2>
+        <div class="stats">
+          <div><span>Score</span><strong id="stat-score">0</strong></div>
+          <div><span>Correct</span><strong id="stat-correct">0/12</strong></div>
+          <div><span>Best streak</span><strong id="stat-streak">0</strong></div>
+          <div><span>Lives left</span><strong id="stat-lives">♥♥♥</strong></div>
+        </div>
+        <button id="btn-again" class="primary big">Play again →</button>
+        <p class="controls">or press <kbd>R</kbd> to reopen the court</p>
+      </div>
+      <div class="panel recap">
+        <p class="kicker">Case recap — all 12 words</p>
+        <ol class="recap-list" id="recap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>Context Court &middot; every word invented, every meaning provable from its sentence &middot; no timer, just evidence</footer>
+</main>
+<script src="cases.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
